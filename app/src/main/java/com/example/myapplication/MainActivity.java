@@ -3,6 +3,8 @@ package com.example.myapplication;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -16,9 +18,10 @@ import java.util.ArrayList;
 public class MainActivity extends AppCompatActivity {
     protected static ArrayList<Integer> lista;
     private Button dalej;
-    int ktorezdj = 0;
     private TextView textView;
-
+    RadioGroup radioGroup;
+    RadioButton radioButtonA, radioButtonB, radioButtonC, radioButtonD;
+    ArrayList<Pytanie> pytania;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,6 +36,25 @@ public class MainActivity extends AppCompatActivity {
 
         textView = findViewById(R.id.textView);
         dalej = findViewById(R.id.button);
+        radioGroup = findViewById(R.id.radioGroup);
+        radioButtonA = findViewById(R.id.radioButton);
+        radioButtonB = findViewById(R.id.radioButton2);
+        radioButtonC = findViewById(R.id.radioButton3);
+        radioButtonD = findViewById(R.id.radioButton4);
+        RadioButton radioButton[] = new RadioButton[]{
+                radioButtonA, radioButtonB, radioButtonC, radioButtonD
+        };
+        pytania = new ArrayList<>();
+        pytania.add(
+                new Pytanie("Na jakim systemie operacyjnym jest zbudowany android", "Windows", "Linux", "Mac", "od zera", 1)
+        );
+        pytania.add(
+                new Pytanie("Ktore wersje systemu android byly reklamowane najczescien", "Warzywem", "Owocem", "Ciasteczkiem", "Pluszakiem", 2)
+        );
+        pytania.add(
+                new Pytanie("System android nie moze byc napisana w jezyku ", "Cotlin", "Java", "Flutter", "Swift", 3)
+        );
+
         dalej.setOnClickListener(
                 new View.OnClickListener() {
                     @Override
@@ -41,16 +63,5 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }
         );
-
-
-
-
     }
-    private void lista(){
-
-    }
-
-
-
-
 }
