@@ -22,6 +22,7 @@ public class MainActivity extends AppCompatActivity {
     RadioGroup radioGroup;
     RadioButton radioButtonA, radioButtonB, radioButtonC, radioButtonD;
     ArrayList<Pytanie> pytania;
+    int aktualnePytanie = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,14 +55,27 @@ public class MainActivity extends AppCompatActivity {
         pytania.add(
                 new Pytanie("System android nie moze byc napisana w jezyku ", "Cotlin", "Java", "Flutter", "Swift", 3)
         );
-
+        wypelnijWidokPytaniem(0);
         dalej.setOnClickListener(
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-
+                        if (aktualnePytanie == pytania.size()-1){
+                            return;
+                        }
+                        aktualnePytanie++;
+                        wypelnijWidokPytaniem(aktualnePytanie);
                     }
                 }
         );
+    }
+    private void wypelnijWidokPytaniem(int ktorePytanie){
+        Pytanie pytanie = pytania.get(ktorePytanie);
+        textView.setText(pytanie.getTrescPytania());
+        radioButtonA.setText(pytanie.getOdpowiedzi()[0]);
+        radioButtonB.setText(pytanie.getOdpowiedzi()[1]);
+        radioButtonC.setText(pytanie.getOdpowiedzi()[2]);
+        radioButtonD.setText(pytanie.getOdpowiedzi()[3]);
+
     }
 }
